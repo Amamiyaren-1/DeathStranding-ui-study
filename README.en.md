@@ -1,8 +1,10 @@
-# Death Stranding UI Study
+# Death Stranding UI Study · A Study of Interface Motion
 
 [简体中文](README.md)
 
-Grayridge is a browser-based mountain delivery terminal. Inspired by the *Death Stranding* series, it connects the scene, interface and terrain data in one sequence. Watch the weather change outside the cargo bay, bring up the mountain projection, measure slopes and plan a route.
+A mountain delivery terminal you operate in a browser.<br>
+Drawing on the visual style of *Death Stranding*, the terminal brings changing weather outside the cargo bay,<br>
+terrain projection, slope measurement and route planning into one sequence that connects the scene, interface and data.
 
 ![Grayridge relief projected over the open bay, with the seven-point southern route and its elevation profile](docs/media/grayridge.jpg)
 
