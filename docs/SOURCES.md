@@ -16,7 +16,7 @@
 
 The Blender file embeds the mountain and material textures. The Mount Shuksan photograph comes from USGS. The steel, concrete, rock scans and Kloppenheim sky come from Poly Haven. 场景将舒克桑山的地面摄影与高程、航片配准。金属涂层、混凝土地板与岩面的贴图和日间天空已打包在 Blender 文件中。[USGS photograph](https://www.usgs.gov/media/images/mount-shuksan) · [Poly Haven materials](https://polyhaven.com/textures) · [Daylight sky](https://polyhaven.com/a/kloppenheim_06_puresky) · [Photography references](../ridge-relay/scene/photography-references.html)
 
-## Xeksenk’s screen graphics · 艾克斯的界面作品
+## Xeksenk’s screen graphics · 埃克斯的界面作品
 
 | Work / 原作 | Passage and use / 片段与用途 |
 | --- | --- |

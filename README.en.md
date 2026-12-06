@@ -3,12 +3,12 @@
 [简体中文](README.md)
 
 A mountain delivery terminal you operate in a browser.<br>
-Drawing on the visual style of *Death Stranding*, the terminal brings changing weather outside the cargo bay,<br>
-terrain projection, slope measurement and route planning into one sequence that connects the scene, interface and data.
+The project studies and recreates elements of the visual styles of *Death Stranding* and Xeksenk’s personal work. From changing weather outside the cargo bay<br>
+to terrain projection, slope measurement and route planning, the terminal connects the scene, interface and data in one sequence.
 
 ![Grayridge relief projected over the open bay, with the seven-point southern route and its elevation profile](docs/media/grayridge.jpg)
 
-[Watch *Grayridge* — 67 seconds, 1440p60](film/Grayridge.mp4) · [Browse the terminal source](ridge-relay/) · [Xeksenk motion studies](#research) · [Read the source credits](docs/SOURCES.md)
+[Watch *Grayridge* on Bilibili (67 seconds)](https://b23.tv/IoaVN1S) · [Browse the terminal source](ridge-relay/) · [Xeksenk motion studies](#research) · [Read the source credits](docs/SOURCES.md)
 
 ## Run the terminal
 
@@ -30,9 +30,9 @@ With the server running, [enter through the cargo bay](http://127.0.0.1:4173/rid
 
 ## Inside the cargo bay
 
-The steel doorway stays in the foreground while cloud and mist move behind the mountain ridges. When timefall arrives, raindrops disturb the platform reflections. Thirteen wet black handprints cross the platform, pause on the steel floor inside, then recede through the doorway. The palms darken the floor beneath them. Light from outside catches a few knuckles.
+On the main screen, clouds drift over the peaks and mist moves through the valleys as time passes.
 
-![Daylight on the bay floor with clouds settling between the distant ridges](docs/media/the-bay.jpg)
+![Main screen captured at 3× speed. The doorway and mountains stay still as clouds pass over the peaks and mist drifts through the valley.](docs/media/bay-clouds.gif)
 
 | The switch to timefall | BT contact on the hatch plate |
 | --- | --- |
@@ -59,6 +59,8 @@ The berth chart shares the terrain with the route editor. Holding `X` brings up 
 ![Opening the berth chart, choosing a destination and confirming Magellan's departure](docs/media/magellan.gif)
 
 ## Grayridge
+
+[Watch on Bilibili](https://b23.tv/IoaVN1S) · [1440p60 master (MP4)](film/Grayridge.mp4)
 
 The short film follows one survey from the first view through the bay to the last look at C7. At **00:56.23**, the relief takes on a stippled blue surface. The terrain clears, the route stretches out into its measured elevation profile, and fine lines descend from that profile to the letters of **DEATH STRANDING**. The score is Low Roar's *Don't Be So Serious*.
 

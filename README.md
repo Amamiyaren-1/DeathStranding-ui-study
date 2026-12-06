@@ -3,12 +3,12 @@
 [English](README.en.md)
 
 一个在浏览器中操作的山地配送终端。<br>
-以《死亡搁浅》风格作为参考，从舱外的动态天气变化，<br>
+以《死亡搁浅》以及埃克斯（Xeksenk）的个人作品风格作为参考和临摹，从舱外的动态天气变化，<br>
 到山地投影、坡面测量与路线规划，把场景、界面和数据连成一次完整的操作过程。
 
 ![灰脊地形悬在舱口前，七个路点沿南谷连接，右侧显示路线纵剖面](docs/media/grayridge.jpg)
 
-[观看《灰脊》全片，67 秒，1440p60](film/Grayridge.mp4) · [终端源码](ridge-relay/) · [艾克斯动态界面研究](#research) · [素材与参考署名](docs/SOURCES.md)
+[在 B 站观看《灰脊》全片（67 秒）](https://b23.tv/IoaVN1S) · [终端源码](ridge-relay/) · [埃克斯动态界面研究](#research) · [素材与参考署名](docs/SOURCES.md)
 
 ## 本地运行
 
@@ -30,9 +30,9 @@ python ridge-relay/tools/serve_preview.py
 
 ## 从舱口看出去
 
-钢制门框留在前景，远处的云和雾从山脊后面掠过。时间雨落下来后，平台积水里的倒影随落点散开。十三枚湿黑的 BT 手印从积水的平台逼近，在舱内钢板上停一下，再退回门外。掌心压暗了地面，朝向舱门的几处指节上能看见一点湿光。
+主界面有着动态云雾效果，云雾会随着时间而变化。
 
-![晴天的灰脊货舱，天光照到门外平台，远山之间留着云雾](docs/media/the-bay.jpg)
+![晴天主界面三倍速实录：舱门和山体静止，云层从山峰上方移过，薄雾在山谷间流动](docs/media/bay-clouds.gif)
 
 | 天气切入时间雨 | 舱内钢板上的 BT 手印 |
 | --- | --- |
@@ -60,6 +60,8 @@ python ridge-relay/tools/serve_preview.py
 
 ## 《灰脊》
 
+[在 B 站观看](https://b23.tv/IoaVN1S) · [1440p60 母版（MP4）](film/Grayridge.mp4)
+
 这支短片从第一次望向舱外开始，一直跟到玩家最后一次回看 C7。到 **00:56.23**，山体表面转为蓝色点纹，地形退下，配送路线摊开成它自己的高程剖线。几根细线从剖线落到 **DEATH STRANDING** 的字母上。配乐为 Low Roar 的 *Don't Be So Serious*。
 
 ![山体退去，C7 路线摊开成高程剖线，细线下落并写出英文片名](docs/media/route-to-title.gif)
@@ -70,9 +72,9 @@ python ridge-relay/tools/serve_preview.py
 
 <a name="research"></a>
 
-## 艾克斯（Xeksenk）的动态界面研究
+## 埃克斯（Xeksenk）的动态界面研究
 
-《记忆管理局》和《MEDA – ROLLBACK》的界面与动效出自艾克斯。项目逐帧重绘了两段，后来把弧下的字列做成能点选、能换槽的记录，把城区显影用在一座能推近到站台的地铁模型上。灰脊正式地图右上角的读盘也沿用了《MEDA》的换景节拍。下方两段临摹都可以停在任意一帧，单独开关绘制图层。[打开逐帧回看](http://127.0.0.1:4173/studies/motion-reconstructions/#bureau/948)
+《记忆管理局》和《MEDA – ROLLBACK》的界面与动效出自埃克斯。项目逐帧重绘了两段，后来把弧下的字列做成能点选、能换槽的记录，把城区显影用在一座能推近到站台的地铁模型上。灰脊正式地图右上角的读盘也沿用了《MEDA》的换景节拍。下方两段临摹都可以停在任意一帧，单独开关绘制图层。[打开逐帧回看](http://127.0.0.1:4173/studies/motion-reconstructions/#bureau/948)
 
 ### 《记忆管理局》里的多目标扫描
 
@@ -143,4 +145,4 @@ python ridge-relay/tools/serve_preview.py
 
 ## 素材来源
 
-灰脊的虚构地形使用 USGS 高程数据和 NAIP 航片，货舱来自分层渲染的 Blender 场景。项目研究了《死亡搁浅》《死亡搁浅 2：冥滩之上》和艾克斯的屏幕设计。署名页列出了终端和影片实际使用的素材，包括原作的 BT 声音与手印纹理。[素材与参考署名](docs/SOURCES.md) · [Blender 场景](ridge-relay/scene/grayridge-bay.blend) · [地形生成脚本](ridge-relay/tools/build_relief.py)
+灰脊的虚构地形使用 USGS 高程数据和 NAIP 航片，货舱来自分层渲染的 Blender 场景。项目研究了《死亡搁浅》《死亡搁浅 2：冥滩之上》和埃克斯的屏幕设计。署名页列出了终端和影片实际使用的素材，包括原作的 BT 声音与手印纹理。[素材与参考署名](docs/SOURCES.md) · [Blender 场景](ridge-relay/scene/grayridge-bay.blend) · [地形生成脚本](ridge-relay/tools/build_relief.py)
