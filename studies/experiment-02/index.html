@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1314"><title>实验项目二 · Experiment 2</title>
+  <link rel="stylesheet" href="station.css">
+</head>
+<body>
+<main id="viewport" data-mode="intro" aria-label="实验项目二，地铁线路与站台">
+  <canvas id="stage" role="img" aria-label="四号线城区图、站区俯视图与三维车站"></canvas>
+  <canvas id="overlay" aria-hidden="true"></canvas>
+  <header><div class="line-mark" aria-label="地铁四号线"><span>04</span></div>
+    <div class="station-name"><h1>实验项目二</h1><p lang="en">Experiment 2</p></div>
+  </header>
+  <div class="legend" aria-hidden="true"><i></i><span id="state-label">正在寻址</span></div>
+  <div id="scale" hidden><span id="scale-value"></span><i aria-hidden="true"></i></div>
+  <footer>
+    <div class="switches" role="group" aria-label="投影模式">
+      <button id="district" type="button" aria-pressed="false"><i class="route"></i>城区</button>
+      <button id="plan" type="button" aria-pressed="false"><i class="plane"></i>站区</button>
+      <button id="volume" type="button" aria-pressed="false"><i class="volume"></i>空间重建</button>
+    </div>
+    <div class="other"><button id="wide" type="button" hidden>返回全站</button><button id="cut" type="button" aria-pressed="false">剖开拱顶</button>
+      <button id="replay" type="button"><span aria-hidden="true">↻</span> 重播</button></div>
+  </footer>
+  <div class="surface" tabindex="0" role="group" aria-label="地图与车站视口。城区按回车选中目标车站。立体视图用方向键旋转，加减键缩放，Home 键回正。"></div>
+  <button id="site-focus" hidden type="button" aria-label="选中车站，推近站区"></button>
+  <p id="hint" aria-hidden="true"></p><p id="sr" class="sr" role="status"></p>
+</main>
+<script src="architecture.js"></script><script src="platform.js"></script><script src="mesh.js"></script>
+<script src="projection.js"></script><script src="renderer.js"></script><script src="cartography.js"></script>
+<script src="district.js"></script><script src="hud.js"></script><script src="player.js"></script>
+</body></html>

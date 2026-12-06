@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=2560,height=1440"><title>Grayridge</title>
+<script src="assets/gsap.min.js"></script><script src="assets/signal/survey.js"></script>
+<style>
+@font-face{font-family:FieldMono;src:local("Consolas"),url(assets/survey-mono.woff2) format("woff2")}@font-face{font-family:Ridge;src:url(assets/jost-label.ttf)}
+*{box-sizing:border-box}html,body,main{width:2560px;height:1440px;margin:0;overflow:hidden;background:#080c10}main{position:relative}
+.clip,.field,.sheet{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;margin:0}
+#ending{overflow:hidden;z-index:3;background:#080c10}.sheet{display:block;pointer-events:none}
+#stone-cut{position:absolute;left:264px;top:230px;width:2032px;height:430px}
+svg text{font-family:FieldMono,monospace}.place{font-family:Ridge,sans-serif}#edge{background:#030506;opacity:0}
+</style></head><body><main data-composition-id="grayridge-porters-cut" data-start="0" data-width="2560" data-height="1440" data-fps="60" data-duration="67.000000000" data-ending="56.233333333">
+<video id="bay" aria-label="舱口与时间雨" class="clip" data-start="0.000000000" data-media-start="0.000000000" data-duration="23.200000000" data-track-index="0" src="Grayridge.mp4" data-volume="0" muted playsinline preload="metadata"></video>
+<video id="weather" aria-label="手印与玩家点击返晴" class="clip" data-start="23.200000000" data-media-start="23.200000000" data-duration="5.533333333" data-track-index="0" src="Grayridge.mp4" data-volume="0" muted playsinline preload="metadata"></video>
+<video id="door" aria-label="原速开图" class="clip" data-start="28.733333333" data-media-start="28.733333333" data-duration="4.950000000" data-track-index="0" src="Grayridge.mp4" data-volume="0" muted playsinline preload="metadata"></video>
+<video id="survey" aria-label="测坡、落标与规划线路" class="clip" data-start="33.683333333" data-media-start="33.683333333" data-duration="12.650000000" data-track-index="0" src="Grayridge.mp4" data-volume="0" muted playsinline preload="metadata"></video>
+<video id="sailing" aria-label="麦哲伦号出发" class="clip" data-start="46.333333333" data-media-start="46.333333333" data-duration="3.366666667" data-track-index="0" src="Grayridge.mp4" data-volume="0" muted playsinline preload="metadata"></video>
+<video id="return" aria-label="回看 C7" class="clip" data-start="49.700000000" data-media-start="49.700000000" data-duration="6.533333333" data-track-index="0" src="Grayridge.mp4" data-volume="0" muted playsinline preload="metadata"></video>
+<audio id="mix" aria-label="Final stereo mix" data-start="0" data-duration="67.0" data-track-index="2" src="Grayridge.mp4"></audio>
+<section class="clip" id="ending" aria-label="From the C7 elevation profile to DEATH STRANDING" data-start="56.233333333" data-duration="10.766666667" data-track-index="1">
+<img class="sheet" id="paper" alt="" src="assets/signal/paper.jpg"><img class="sheet" id="photo" alt="" src="assets/signal/bay-map.jpg">
+<img class="sheet" id="terrain" alt="" src="assets/signal/terrain-print.png"><img alt="" id="stone-cut" src="assets/signal/cut-face.png">
+<svg class="field" viewBox="0 0 1280 720" role="img" aria-label="The C7 elevation profile leads into DEATH STRANDING, with GRAYRIDGE below.">
+<defs><linearGradient id="strand" x1="0" y1="0" x2="0.05" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a9c3cb"/><stop offset=".25" stop-color="#6a838e"/><stop offset="1" stop-color="#e2e7dd"/></linearGradient>
+<linearGradient id="type-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="16" y2="65"><stop stop-color="#e3e7e1"/><stop offset=".48" stop-color="#f1f0e9"/><stop offset="1" stop-color="#d7ddda"/></linearGradient>
+<linearGradient id="taper-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7ddda"/><stop offset="1" stop-color="#83969c"/></linearGradient></defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path id="plan-line" stroke="#d9eef3"/><g id="stops" stroke="none"></g>
+<g id="destination"><path id="tip-arc" d="M 0 -12 A 12 12 0 1 1 -9.55 -7.26" pathLength="1" stroke-dasharray="1 1" stroke-width="1.35" stroke="#e7b878"/>
+<path id="tip-cross" d="M-17 0h5 M12 0h5 M0 12v4" stroke-width=".9" stroke="#d9ab75"/>
+<path d="M0 -4.8 4.8 0 0 4.8 -4.8 0 Z" fill="#f0c489" stroke="#342b22" stroke-width=".8"/></g></g>
+<g id="tip-label" fill="#eac28b" font-size="19.5"><text x="0" y="0">C7</text><text id="tip-meta" x="0" y="24" fill="#bfcccf" font-size="19">1,244 M</text></g>
+<g id="section-datum" fill="#a5bac1" font-size="19"><text x="169" y="130">C1</text></g>
+<g id="fibres" fill="none" stroke="url(#strand)" stroke-linecap="round"></g>
+<g id="lower-strands" fill="url(#taper-ink)"></g>
+<g id="word" fill="none" stroke="url(#type-ink)" stroke-width="5.8" stroke-linejoin="miter" stroke-miterlimit="2.1" stroke-linecap="butt" aria-label="DEATH STRANDING"></g>
+<text id="align" class="place" x="172" y="512" font-size="26" letter-spacing="4.1" fill="#bfcaca">GRAYRIDGE</text>
+</svg><div class="sheet" id="edge"></div></section></main><script src="production/signal/title.js"></script></body></html>

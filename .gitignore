@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.hyperframes/
+.waveform-cache/
+.transcode-cache/
+.thumbnails/
+ridge-relay/outputs/
+film/renders/
+*.blend[0-9]

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151616">
+  <title>记忆管理局 · 多目标扫描</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="../motion-reconstructions/scenes/body.js"></script>
+  <script defer src="bureau.js?edition=auto-alert"></script>
+  <script defer src="exchange.js"></script>
+  <script defer src="nav-scrub.js"></script>
+  <script defer src="nav-dial.js?pose=19500&amp;edition=alert-release"></script>
+  <script defer src="alert-cut.js?edition=alert-release"></script>
+  <script defer src="sound.js?edition=alert-release"></script>
+  <script defer src="panel.js?edition=alert-release"></script>
+</head>
+<body>
+  <main class="station">
+    <header>
+      <h1>记忆管理局 <span id="edition-title">多目标扫描</span></h1>
+      <nav aria-label="作品导航"><a id="edition-link" href="index.html?cut=alert">自动预警版</a><a id="review-link" href="../motion-reconstructions/#bureau/948">逐帧回看</a><a href="https://www.bilibili.com/video/BV1cht66pEwM/">Xeksenk 原作</a></nav>
+    </header>
+    <section class="theatre" aria-label="多目标扫描弧面板">
+      <div id="surface">
+        <canvas id="panel" width="1440" height="1080" aria-label="镜向扫描面板，左侧斜轨在弧下接入诊断读列，扫描身形与黄芯位于右缘。"></canvas>
+        <button class="socket" data-record="cool" aria-label="A 冷却告警，SYS - Cl. 01" aria-pressed="false" disabled></button>
+        <button class="socket" data-record="nav" aria-label="B 导航偏差，NAV - Gy. 12" aria-pressed="false" disabled></button>
+        <input id="nav-reader" type="range" min="0" max="100" step="0.1" value="0" aria-label="NAV 航向采样" aria-description="向右沿弧展开告警盘并浏览采样，向左回拨，Escape 收回。" disabled>
+      </div>
+    </section>
+    <footer>
+      <div class="readout"><output id="stamp" aria-label="源帧时间">32.000 s</output><span id="status" role="status">扫描入场</span></div>
+      <div class="controls">
+        <button id="audio" aria-label="声音" aria-pressed="false">静音</button>
+        <button id="sequence">进入调阅</button>
+        <button id="replay">重播</button>
+        <details id="help"><summary>操作</summary><div>
+          <p>点弧下带白芯的珠，或沿珠接出的前一小段字列。</p>
+          <p><b>A</b> 冷却告警 <small>SYS - Cl. 01</small>，初始在右。<br><b>B</b> 导航偏差 <small>NAV - Gy. 12</small>，初始在左。</p>
+          <p>选中 B 后，把白珠沿红弧向右拖。观察右上盘里的两根针，松手停读，拖回起点收盘。</p>
+          <p>Tab 聚焦珠点，回车或空格确认。左右方向键调阅 NAV 采样，Esc 收盘。</p>
+        </div></details>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

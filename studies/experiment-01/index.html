@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181e1f">
+  <title>实验项目一 · Experiment 1</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <a class="identity" href="#plate/north-head" aria-label="实验项目一首页"><span class="tide-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>实验项目一</span><span class="english-brand" lang="en">Experiment 1</span></a>
+  <nav class="modes" aria-label="浏览方式"><a id="nav-plate" href="#plate/north-head">观测图版</a><a id="nav-map" href="#map/north-head">海岸定位</a></nav>
+  <button class="about" id="open-about" aria-label="关于本实验及影像来源"><span class="info-symbol" aria-hidden="true">i</span><span>关于本实验</span></button>
+</header>
+<main>
+  <section class="spread" aria-label="当前观测点">
+    <div class="visual-column">
+      <div class="plate-meta"><span id="plate-kicker">海岸地貌摄影</span><span class="mono" id="folio">PL. 01 / 03</span></div>
+      <div id="stage" class="stage">
+        <div class="underlay" aria-hidden="true"></div>
+        <section class="sheet photo-sheet" id="photo-sheet" aria-label="摄影图版">
+          <img id="hero" src="assets/north-head.webp" alt="北岬的海岸地貌" fetchpriority="high">
+          <button id="expand" class="expand" aria-label="放大摄影图版" title="放大摄影图版"><span aria-hidden="true">⛶</span></button>
+        </section>
+        <section class="sheet map-sheet" id="map-sheet" aria-label="互动海岸示意图" hidden>
+          <div class="map-canvas" id="map-canvas">
+            <img id="chart" src="assets/coast-chart.svg" width="960" height="600" alt="三处观测点的海岸示意图">
+            <div class="map-stations" id="map-stations" role="group" aria-label="选择观测点"></div>
+          </div>
+        </section>
+      </div>
+      <div class="plate-caption"><span id="image-caption"></span><span class="mono" id="photo-code"></span></div>
+    </div>
+    <article class="dossier" aria-live="off">
+      <div class="locator"><span class="short-rule"></span><span id="section-label">观测手记</span><span class="mono" id="dossier-count">01 / 03</span></div>
+      <div class="title-block"><p id="cn-name" class="cn-name">北岬</p><h1 id="en-name" lang="en">North Head</h1></div>
+      <div id="notes"><p class="field-note" id="note"></p><dl class="readings"><div><dt>岸形</dt><dd id="landform"></dd></div><div><dt>观察线索</dt><dd id="clue"></dd></div></dl></div>
+      <a id="switch-view" class="switch-view" href="#map/north-head"><span id="action-text">在图中定位</span><span aria-hidden="true" class="arrow">↗</span></a>
+    </article>
+  </section>
+  <section class="catalog" aria-label="观测点目录">
+    <div class="catalog-heading"><h2>沿岸索引</h2><span lang="en">Coastal index</span><span class="catalog-rule"></span></div>
+    <div id="index-list" class="index-list"></div>
+  </section>
+</main>
+<footer><span>海岸地貌观察</span><span>虚构站点 · 地貌摄影研究</span></footer>
+<p class="sr" role="status" id="status"></p>
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-label"><div class="dialog-header"><span id="viewer-label"></span><button class="close" aria-label="关闭大图" autofocus>关闭 ×</button></div><img id="full-photo" alt=""></dialog>
+<dialog id="about" class="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">关于本实验</h2><button class="close" aria-label="关闭关于本实验" autofocus>关闭 ×</button></div><p>在三个观测点之间切换，可以从照片看海崖、水道和潮间带，也可以打开地图查看它们的相对位置。</p><p>站点名称和相对位置为设计演示设定。影像的拍摄地点及授权见署名页。</p><a id="credits-link" href="credits.html">查看影像与字体署名 ↗</a></dialog>
+</body>
+</html>

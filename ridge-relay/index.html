@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1014">
+  <link rel="icon" href="data:,">
+  <title>灰脊中继区 · 山地配送终端</title>
+  <link rel="stylesheet" href="terminal.css?v=south-2">
+  <link rel="stylesheet" href="course.css?v=south-2">
+  <link rel="stylesheet" href="projection.css?v=dial-2">
+  <script defer src="scene/bay-layers/camera.js?v=bay-2"></script>
+  <script defer src="scene/bay-layers/weather-camera.js?v=weather-4"></script>
+  <script defer src="bay-weather-shaders.js?v=timefall-3"></script>
+  <script defer src="bay-weather.js?v=timefall-3"></script>
+  <script defer src="timefall-surface.js?v=timefall-3"></script>
+  <script defer src="bt-field.js?v=bt-1"></script>
+  <script defer src="timefall-view.js?v=bt-1"></script>
+  <script defer src="bay-camera.js?v=timefall-1"></script>
+</head>
+<body data-projection="bay">
+<div id="bay-scene" aria-hidden="true" data-travel-x="0.15" data-travel-y="0.08" data-damping="8">
+  <img id="bay-photo" src="scene/grayridge-bay.png" alt="" fetchpriority="high" draggable="false">
+  <div id="bay-plates" hidden></div>
+  <div id="bay-timefall-plates" hidden></div>
+  <canvas id="bay-contact" hidden></canvas>
+</div>
+<button id="bay-trigger" type="button" aria-keyshortcuts="Enter Space" disabled>
+  <span class="sr-only">展开地图</span>
+  <span id="bay-retry" hidden>地图未载入，点击重试</span>
+</button>
+<button id="bay-sound" class="bay-control" type="button" aria-label="舱口音效" aria-pressed="true" hidden><i class="sound-level" aria-hidden="true"></i>音效</button>
+<button id="weather-toggle" class="bay-control" type="button" aria-label="时间雨" aria-pressed="false" data-rain-start="0.62" hidden>
+  <canvas width="64" height="64" aria-hidden="true"></canvas>
+</button>
+<audio id="timefall-warning" preload="metadata" src="scene/audio/timefall-warning.wav" hidden></audio>
+<audio id="timefall-rain" preload="none" src="scene/audio/timefall-rain-loop.wav" loop hidden></audio>
+<p id="weather-status" class="sr-only" role="status"></p>
+<div id="projection" role="img" aria-label="MEDA 初始区域地图。左侧是地形和道路，右侧是圆形仪表与两条读数。按 Esc 收起。" tabindex="-1" aria-hidden="true" hidden>
+  <canvas id="projection-motion"></canvas>
+</div>
+<div id="relay-clock" aria-hidden="true" hidden>
+  <canvas id="clock-motion"></canvas>
+  <div class="clock-reading" id="clock-period"><strong>SYNC <span>/ 01</span></strong><small>PERIOD <b>1.00 S</b></small></div>
+  <div class="clock-reading" id="clock-sector"><strong>RELAY <span>/ 02</span></strong><small>SECTOR <b>R-02</b></small></div>
+</div>
+<div id="map-workspace">
+<main class="terminal" aria-labelledby="map-title" inert>
+  <div id="map-stage" aria-hidden="true">
+    <div id="terrain-plate"><img id="relief" alt="" draggable="false"></div>
+    <canvas id="projected-land"></canvas>
+  </div>
+  <div id="hud">
+    <div id="map-overlay" role="group" tabindex="0" aria-label="灰脊区域地形图" aria-describedby="map-help">
+      <canvas id="map-ink" aria-hidden="true"></canvas>
+      <canvas id="plan-ink" aria-hidden="true"></canvas>
+      <button class="hotspot" data-site="station" aria-label="在地图上选择灰脊中继站"></button>
+      <button class="hotspot" data-site="route" aria-label="在地图上选择山口路段"></button>
+      <button class="hotspot" data-site="transfer" aria-label="在地图上选择南谷转运站"></button>
+      <div id="custom-marks"></div>
+      <div id="berths" role="group" aria-label="麦哲伦号泊位"></div>
+    </div>
+    <canvas id="leader" aria-hidden="true"></canvas>
+    <header class="title-group">
+      <canvas id="sigil" aria-hidden="true"></canvas>
+      <div><p id="map-context">山地配送终端</p><h1 id="map-title">灰脊中继区</h1></div>
+    </header>
+    <div class="north" aria-label="地图指北"><canvas id="compass" aria-hidden="true"></canvas></div>
+    <nav class="course-switch" aria-label="终端控制">
+      <button type="button" id="course-entry" aria-label="长按设置航线" aria-keyshortcuts="X" aria-describedby="course-help"><kbd>X</kbd>设置航线<span>长按</span></button>
+      <button type="button" id="course-exit" hidden><kbd>Esc</kbd>返回地图</button>
+      <button type="button" id="sound-toggle" aria-label="地图音效" aria-pressed="true" hidden><i class="sound-level" aria-hidden="true"></i>音效</button>
+    </nav>
+
+    <aside id="readout" aria-labelledby="site-title" data-selected="station" data-face="station">
+      <header class="name-strip">
+        <canvas id="site-symbol" aria-hidden="true"></canvas>
+        <h2 id="site-title">灰脊中继站</h2>
+        <span id="site-code">R-02</span>
+      </header>
+      <nav class="map-actions" aria-label="当前位置可用操作">
+        <button type="button" id="mark-action" aria-keyshortcuts="M"><kbd>M</kbd><span>增加标记点</span></button>
+        <button type="button" id="route-action" aria-keyshortcuts="R"><kbd>R</kbd><span>绘制路线</span></button>
+        <button type="button" id="undo-action" aria-keyshortcuts="Backspace" hidden><kbd>↶</kbd>撤销</button>
+      </nav>
+      <div class="panel-deck">
+        <div class="panel-body">
+          <section id="station-sheet" aria-label="中继站补给">
+            <div class="station-view"><canvas id="station-drawing" aria-hidden="true"></canvas></div>
+            <div class="stock">
+              <div class="capacity">
+                <p class="figure">74<small>%</small></p>
+                <div class="capacity-read"><span class="field-label">补给余量</span><div class="level" aria-hidden="true"><i></i></div></div>
+              </div>
+              <div class="supplies">
+                <div><canvas id="battery" aria-hidden="true"></canvas><span>电芯模组</span><b>18<small>组</small></b></div>
+                <div><canvas id="anchor-pack" aria-hidden="true"></canvas><span>索锚</span><b>06<small>套</small></b></div>
+              </div>
+            </div>
+          </section>
+          <div id="terrain-sheet" hidden>
+            <div class="survey-head">
+              <figure class="terrain-sample">
+                <canvas id="terrain-section" role="img" aria-label="所选点位的地图高程采样，近侧为东西剖面"></canvas>
+                <figcaption><span>东西剖面</span><span id="section-span"></span></figcaption>
+              </figure>
+              <section id="point-sheet" class="survey-read" aria-label="点位资料" hidden>
+                <div><span class="field-label">点位海拔</span><p class="figure" id="point-height"></p></div>
+                <div class="secondary-reading"><span class="field-label">向东坡度</span><p id="point-slope"></p></div>
+              </section>
+              <div class="route-read survey-read" hidden>
+                <div><span class="field-label">路线长度</span><p class="figure" id="route-length"></p></div>
+                <div class="secondary-reading"><span class="field-label" id="elevation-label">垭口海拔</span><p id="peak-height"></p></div>
+              </div>
+            </div>
+            <section id="route-sheet" aria-label="路线海拔纵剖面" hidden>
+              <canvas id="profile" role="img" aria-label="从谷底前哨经垭口至中继站的海拔纵剖面"></canvas>
+            </section>
+          </div>
+        </div>
+        <div class="shutter" aria-hidden="true"></div>
+      </div>
+    </aside>
+
+    <aside id="course-readout" hidden aria-labelledby="course-name">
+      <header class="course-band"><i aria-hidden="true"></i><h2 id="course-name"></h2></header>
+      <nav class="course-actions" aria-label="航线操作">
+        <button type="button" id="berth-prev" aria-label="上一个泊位" title="上一个泊位（←）">‹</button><span>选择目的地</span><button type="button" id="berth-next" aria-label="下一个泊位" title="下一个泊位（→）">›</button>
+        <button type="button" id="embark" hidden><kbd>↵</kbd>启航</button>
+      </nav>
+      <div id="ship-manifest">
+        <div class="ship-identity">
+          <div class="ship-emblem"><b lang="en">DHV MAGELLAN</b><canvas id="ship-seal" aria-hidden="true"></canvas></div>
+          <div class="mooring"><span>当前停靠</span><strong id="moored-at"></strong></div>
+        </div>
+        <section class="ship-inventory" aria-label="麦哲伦号货舱">
+          <h3>已存放货物</h3><dl id="ship-materials"></dl>
+          <h3>订单信息</h3><div class="order-count"><span>正在执行</span><b>×1</b></div><div class="order-count"><span>可用</span><b>×0</b></div>
+        </section>
+      </div>
+    </aside>
+
+    <footer class="map-footer">
+      <div class="key">
+        <div class="map-scale" aria-label="地图比例尺"><i></i><span id="scale-label"></span></div>
+        <span class="legend-item"><i class="route-line"></i>配送路线</span>
+        <span class="legend-item"><i class="spur-line"></i>旧索道</span>
+        <span id="berth-legend" hidden>可停靠焦油池</span>
+      </div>
+      <div class="navigation-tools">
+      <nav class="camera-tools" aria-label="地图视角">
+        <button type="button" id="zoom-out" aria-label="缩小地图" title="缩小地图（−）">−</button>
+        <button type="button" id="reset-view" aria-label="复位地图视角" title="复位地图视角（Home）">复位</button>
+        <button type="button" id="zoom-in" aria-label="放大地图" title="放大地图（＋）">＋</button>
+      </nav>
+      <nav class="selectors" aria-label="选取地图对象">
+        <button data-site="station" aria-pressed="true"><kbd>1</kbd>中继站</button>
+        <button data-site="route" aria-pressed="false"><kbd>2</kbd>山口路段</button>
+        <button data-site="transfer" aria-pressed="false" aria-keyshortcuts="3" aria-label="定位南谷转运站"><kbd>3</kbd>南谷</button>
+      </nav>
+      </div>
+    </footer>
+    <p class="sr-only" id="map-help">点击地形定位，拖动平移，滚轮或双指缩放。地图获得键盘焦点后，用方向键移动光标，M 放置或移除标记，R 开始或结束绘线，Enter 增加路点，退格撤销。</p>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <p class="sr-only" id="course-help">长按 X 或长按设置航线进入。使用左右键选择泊位，回车启航，Esc 返回。</p>
+    <div id="sailing-confirm" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="sail-title" aria-describedby="sail-notice">
+        <h2 id="sail-title">启航确认</h2><p id="sail-journey"></p>
+        <p id="sail-notice">船内有 1 件订单货物。使用麦哲伦号运输的订单货物将获得「麦哲伦」评价。</p>
+        <div class="sail-choices"><button type="button" id="commit-sailing">确认启航</button><button type="button" id="cancel-sailing">取消</button></div>
+      </section>
+    </div>
+    <noscript>启用 JavaScript 即可显示地形并操作地图。</noscript>
+  </div>
+</main>
+</div>
+<button id="stow-map" type="button" class="bay-control" aria-keyshortcuts="Escape" hidden><kbd>Esc</kbd>收起地图</button>
+<p id="projection-status" class="sr-only" role="status"></p>
+<div class="bay-lens" aria-hidden="true"></div>
+<noscript>启用 JavaScript 后，点击舱口即可展开配送地图。</noscript>
+<script defer src="entry.js?v=dial-2"></script>
+</body>
+</html>

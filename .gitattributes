@@ -1,0 +1,11 @@
+* text=auto
+*.blend filter=lfs diff=lfs merge=lfs -text
+film/Grayridge.mp4 filter=lfs diff=lfs merge=lfs -text
+*.gif binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.hdr binary
+*.wav binary
+*.flac binary
+*.ttf binary

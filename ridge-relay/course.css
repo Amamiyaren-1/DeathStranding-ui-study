@@ -1,0 +1,160 @@
+/* The chart title, ground symbols, action strip and two sides of the ship card
+   each have a separate cue in the quarter-second map change. */
+.course-switch { position:absolute; top:clamp(32px,5cqh,62px); right:calc(var(--edge) + 83px); display:flex; align-items:center; gap:4px; }
+.course-switch button, .course-actions button, .sail-choices button {
+  appearance:none; color:var(--paper); border:0; font:inherit; cursor:pointer;
+}
+.course-switch button {
+  position:relative; display:flex; align-items:center; gap:9px; min-height:37px; padding:5px 12px;
+  background:linear-gradient(95deg,rgb(6 23 35 / .82),rgb(5 20 32 / .51));
+  border-block:1px solid rgb(145 193 215 / .36); font-size:13px; touch-action:none; user-select:none;
+}
+.course-switch button:hover { background-color:rgb(27 64 84 / .62); }
+.course-switch #sound-toggle { gap:6px; padding-inline:9px; color:var(--secondary); font-size:12px; touch-action:manipulation; }
+.sound-level {
+  width:12px; height:12px; color:var(--ice);
+  background:linear-gradient(currentColor,currentColor) left center / 2px 4px,
+    linear-gradient(currentColor,currentColor) center / 2px 11px,
+    linear-gradient(currentColor,currentColor) right center / 2px 7px;
+  background-repeat:no-repeat;
+}
+#sound-toggle[aria-pressed="false"] .sound-level { color:var(--secondary); background:linear-gradient(-38deg,transparent 44%,currentColor 47% 54%,transparent 57%); }
+.course-switch kbd { color:var(--ice); min-width:18px; }
+#course-entry span { font-size:10px; color:var(--secondary); }
+#course-entry::after {
+  content:""; position:absolute; left:0; bottom:0; height:2px; width:100%; transform-origin:left;
+  transform:scaleX(var(--held,0)); background:rgb(143 219 248 / .92);
+}
+#readout .name-strip, #readout .map-actions { opacity:var(--land-band,1); }
+#readout .panel-deck { opacity:var(--land-deck,1); }
+#plan-ink, #custom-marks { opacity:var(--land-ink,1); }
+#hud[data-course="chart"] .hotspot, #hud[data-course="chart"] .selectors,
+#hud[data-course="chart"] .legend-item { display:none; }
+#hud[data-course="chart"] #map-overlay { cursor:grab; }
+#hud[data-course="chart"].chart-pointer #map-overlay:focus-visible { outline:0; }
+#berth-legend { color:var(--secondary); font-size:12px; }
+#berth-legend::before { content:""; display:inline-block; width:10px; height:6px; border:1px solid #a9ccdebc; border-radius:0 0 5px 5px; vertical-align:2px; margin-right:7px; }
+
+#berths { position:absolute; inset:0; pointer-events:none; }
+.berth {
+  position:absolute; width:46px; height:44px; transform:translate(-50%,-50%);
+  padding:0; border:0; background:transparent; color:var(--secondary);
+  pointer-events:none; opacity:var(--chart-ink,0); font:12px/1.15 var(--type);
+}
+.berth[data-moored="true"] { opacity:1; }
+#hud[data-course="chart"] .berth { pointer-events:auto; cursor:pointer; }
+.berth canvas { display:block; width:46px; height:44px; }
+.berth span {
+  position:absolute; left:calc(50% + 19px); bottom:calc(50% + 1px); white-space:nowrap; text-align:left;
+  background:linear-gradient(90deg,rgb(6 22 32 / .72),rgb(8 22 31 / .29)); padding:2px 5px 2px 4px;
+  text-shadow:0 1px 2px rgb(3 10 14 / .91);
+}
+.berth[aria-pressed="true"] span { visibility:hidden; }
+.berth.label-left span { left:auto; right:calc(50% + 18px); }
+.berth[data-moored="true"] span { color:rgb(210 241 252 / .95); }
+.berth:hover canvas { filter:drop-shadow(0 0 3px rgb(134 205 238 / .56)); }
+#course-readout {
+  position:absolute; width:clamp(354px,35cqw,522px); pointer-events:none;
+  color:var(--paper); --edge-lit:rgb(190 231 244 / .74);
+}
+.course-band {
+  height:32px; display:flex; align-items:center; gap:9px; padding-inline:11px;
+  opacity:var(--course-band,0);
+  clip-path:polygon(0 0,calc(var(--course-band,0)*100%) 0,calc(var(--course-band,0)*100%) calc(100% - 6px),calc(var(--course-band,0)*100% - 7px) 100%,0 100%);
+  background:linear-gradient(97deg,rgb(9 102 172 / .80),rgb(16 89 148 / .62) 70%,rgb(36 92 139 / .44));
+  border-top:1px solid rgb(157 214 246 / .66);
+}
+.course-band h2 { margin:0; font:600 18px/1.2 var(--type); letter-spacing:.035em; }
+.course-band i { width:9px; height:7px; border:1px solid rgb(204 237 251 / .92); border-radius:0 0 5px 5px; }
+.course-actions {
+  opacity:var(--course-actions,0); display:flex; align-items:center; width:fit-content; margin-top:2px;
+  background:linear-gradient(90deg,rgb(3 15 25 / .90),rgb(5 21 34 / .79)); font-size:12px; pointer-events:auto;
+}
+.course-actions button { min-width:34px; min-height:30px; background:transparent; font:19px/1 var(--type); }
+.course-actions span { color:var(--secondary); }
+.course-actions button:hover, .sail-choices button:hover { background-color:rgb(56 121 157 / .61); }
+#embark { display:inline-flex; gap:6px; align-items:center; min-height:25px; margin:2px 0 2px 3px; padding-inline:10px; border-left:1px solid var(--hair); font:13px/1 var(--type); }
+#embark kbd { line-height:13px; }
+#ship-manifest { display:grid; grid-template-columns:32% minmax(0,1fr); gap:6px; margin-top:6px; }
+.ship-identity, .ship-inventory { position:relative; border-top:1px solid rgb(146 193 218 / .54); }
+.ship-identity::before, .ship-inventory::after, #sailing-confirm section::before, #sailing-confirm section::after {
+  content:""; position:absolute; width:13px; height:4px; border-style:solid; border-color:var(--edge-lit);
+}
+.ship-identity::before, #sailing-confirm section::before { top:0;left:0;border-width:1px 0 0 1px; }
+.ship-inventory::after, #sailing-confirm section::after { bottom:0;right:0;border-width:0 1px 1px 0; }
+.ship-identity {
+  opacity:var(--course-stock,0); align-self:start;
+  background:linear-gradient(140deg,rgb(6 19 32 / .85),rgb(16 41 60 / .76) 58%,rgb(5 17 27 / .88));
+}
+.ship-emblem { position:relative; margin:9px 8px 2px; display:grid; justify-items:center; opacity:var(--course-seal,0); }
+.ship-emblem b { position:relative; z-index:1; color:rgb(160 198 220 / .92); font:700 clamp(12px,1.05cqw,17px)/1.1 Bahnschrift,"Arial Narrow",sans-serif; letter-spacing:.055em; white-space:nowrap; }
+.ship-emblem canvas { display:block; width:100%; height:52px; }
+.mooring { padding:1px 9px 8px; display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 7px; }
+.mooring span { color:var(--secondary); font-size:10px; }
+.mooring strong { color:var(--paper); font-size:13px; font-weight:550; }
+.ship-inventory {
+  opacity:var(--course-stock,0); background:linear-gradient(110deg,rgb(4 16 28 / .90),rgb(5 21 33 / .85));
+  padding:4px 8px 6px;
+}
+.ship-inventory h3 {
+  font:550 12px/1.45 var(--type); color:var(--ice); margin:0; padding:0 3px;
+  background:linear-gradient(90deg,rgb(40 85 118 / .52),rgb(18 49 72 / .16)); border-bottom:1px solid var(--hair);
+}
+#ship-materials { margin:5px 0 4px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; }
+#ship-materials > div { text-align:center; min-width:0; }
+#ship-materials dt {
+  position:relative; height:25px; display:grid; place-items:center; border:1px solid rgb(151 203 216 / .48);
+  background:linear-gradient(155deg,rgb(35 94 106 / .72),rgb(19 105 123 / .86));
+}
+#ship-materials > div:first-child dt { background:rgb(14 39 49 / .84); }
+#ship-materials dt canvas { width:22px; height:21px; }
+#ship-materials dd { margin:1px 0 0; font:500 14px/1 var(--type); font-variant-numeric:tabular-nums; }
+.order-count { display:flex; justify-content:space-between; align-items:center; padding:1px 3px 0; font-size:11px; color:var(--secondary); }
+.order-count b { font:500 13px/1 var(--type); color:var(--paper); font-variant-numeric:tabular-nums; }
+#sailing-confirm {
+  position:absolute; inset:0; display:grid; place-items:center; z-index:5; padding:18px;
+  background:rgb(2 10 18 / .39); --edge-lit:rgb(194 232 245 / .8);
+}
+#sailing-confirm section {
+  position:relative; width:min(100%,446px); padding:21px 25px 19px;
+  background:linear-gradient(112deg,rgb(6 18 30 / .94),rgb(8 24 37 / .91));
+  border-block:1px solid rgb(153 192 207 / .44);
+}
+#sailing-confirm h2 { margin:0; font:500 15px/1.3 var(--type); color:var(--secondary); }
+#sail-journey { margin:5px 0 13px; font-size:21px; font-weight:550; }
+#sail-notice { margin:0; font-size:14px; line-height:1.65; color:var(--paper); }
+.sail-choices { display:flex; gap:6px; margin-top:18px; }
+.sail-choices button { min-width:94px; min-height:36px; font-size:13px; background:rgb(21 39 54 / .83); border-block:1px solid rgb(141 185 203 / .40); }
+.sail-choices button:first-child { background:rgb(26 83 120 / .85); }
+@container map (max-width:740px) and (orientation:portrait) {
+  .course-switch { top:max(77px,calc(env(safe-area-inset-top) + 72px)); right:var(--edge); }
+  #hud[data-course="chart"] .course-switch { top:max(21px,env(safe-area-inset-top)); }
+  #hud[data-course="chart"] .north { visibility:hidden; }
+  .course-switch button { min-height:43px; font-size:12px; }
+  #course-readout { width:min(calc(100% - 30px),425px); }
+  .course-band { height:30px; }
+  .course-band h2 { font-size:16px; }
+  #ship-manifest { gap:4px; margin-top:4px; grid-template-columns:31% minmax(0,1fr); }
+  .ship-inventory { padding-inline:5px; }
+  #ship-materials { gap:2px; }
+  #ship-materials dt { height:22px; }
+  #ship-materials dt canvas { width:19px; height:18px; }
+  .ship-emblem { margin:7px 4px 0; }
+  .ship-emblem b { font-size:11px; }
+  .ship-emblem canvas { height:40px; }
+  .mooring { padding:3px 5px 7px; display:grid; gap:0; }
+  .mooring strong { font-size:12px; }
+  .course-actions button, #embark { min-height:40px; min-width:42px; }
+  #berth-legend { font-size:11px; }
+}
+@container map (max-height:570px) and (orientation:landscape) {
+  .course-switch { top:13px; right:70px; }
+  .course-switch button { min-height:30px; }
+  #course-readout { width:315px; }
+  .course-band { height:26px; }
+  .course-band h2 { font-size:15px; }
+  .ship-emblem canvas { height:35px; }
+  .course-actions button, #embark { min-height:25px; }
+  #ship-materials dt { height:19px; }
+  #ship-materials dt canvas { width:18px; height:17px; }
+}

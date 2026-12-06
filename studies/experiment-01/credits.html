@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>图版署名 | 实验项目一</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body class="credits"><main>
+  <a id="return" href="index.html">← 返回实验项目一</a>
+  <h1>图版署名</h1><p>三处站名及地图为虚构编排。摄影保留真实地貌，图版统一裁为 16∶10。</p>
+  <dl><dt>北岬 · North Head</dt><dd>Sebastian Boring 摄，法罗群岛 Drangarnir。<a href="https://unsplash.com/photos/drangarnir-sea-stacks-under-cloudy-sky-8zD7rs8UpxU">原始作品 ↗</a></dd>
+  <dt>雾汊 · Mist Inlet</dt><dd>Danny Rienecker 摄，冰岛冰川辫状河。<a href="https://unsplash.com/photos/aerial-view-of-glacial-river-patterns-in-iceland-LSauIsrXas8">原始作品 ↗</a></dd>
+  <dt>盐阶 · Salt Terraces</dt><dd>Alinson torres 摄，西班牙 Zumaia。<a href="https://unsplash.com/photos/layered-rock-formations-in-ocean-Ol-Ldwh0GYU">原始作品 ↗</a></dd></dl>
+  <p>图版摄影依 <a href="https://unsplash.com/license">Unsplash License</a> 使用。英文章节名使用 Instrument Serif，字体随项目分发。<a href="assets/OFL.txt">SIL Open Font License</a></p>
+</main><script>
+const goBack=document.getElementById("return");
+if (/^#(plate|map)\/(north-head|mist-inlet|salt-terraces)$/.test(location.hash)) goBack.hash=location.hash;
+goBack.addEventListener("click",event=>{
+  if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+    event.preventDefault();
+    history.back();
+  }
+});
+</script></body></html>

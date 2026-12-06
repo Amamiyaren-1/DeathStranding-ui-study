@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动态临摹 · 逐帧回看</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="timing.js"></script>
+  <script defer src="scenes/body.js"></script>
+  <script defer src="scenes/bureau.js"></script>
+  <script defer src="scenes/meda-intro.js"></script>
+  <script defer src="scenes/meda-labels.js"></script>
+  <script defer src="scenes/meda-map.js"></script>
+  <script defer src="scenes/meda.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <header><h1 data-word="title">动态临摹 · 逐帧回看</h1><nav aria-label="作品"><a id="pick-bureau" href="#bureau/948">记忆管理局</a><a id="pick-meda" href="#meda/192">MEDA – ROLLBACK</a></nav></header>
+  <section class="screen" aria-label="Canvas"><canvas id="scene" width="1440" height="1080" aria-label="动态临摹画面"></canvas></section>
+  <div class="controls"><button id="play" type="button" data-word="play">原速播放</button><button id="prev" type="button" data-word="prev">上一帧</button><button id="next" type="button" data-word="next">下一帧</button><output id="stamp" for="seek"></output></div>
+  <input id="seek" type="range" min="0" step="1" aria-label="源帧">
+  <fieldset><legend data-word="layers">绘制图层</legend><div id="layers"></div></fieldset>
+  <footer><a id="film" data-word="film">看有声重建</a><a id="reference" data-word="reference">观看 Xeksenk 原片</a></footer>
+</main>
+</body>
+</html>
