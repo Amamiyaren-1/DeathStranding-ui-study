@@ -1,14 +1,17 @@
-# Death Stranding UI Study
+# Death Stranding UI Study · 死亡搁浅界面研究
 
-[简体中文](README.zh-CN.md)
+[English](README.en.md)
 
-Grayridge is a browser-based mountain delivery terminal. Inspired by the *Death Stranding* series, it connects the scene, interface and terrain data in one sequence. Watch the weather change outside the cargo bay, bring up the mountain projection, measure slopes and plan a route.
+灰脊中继区是一个在浏览器中操作的山地配送终端。<br>
+以《死亡搁浅》系列为参考，从舱外的天气变化，<br>
+到山地投影、坡面测量与路线规划，<br>
+把场景、界面和数据连成一次完整的操作过程。
 
-![Grayridge relief projected over the open bay, with the seven-point southern route and its elevation profile](docs/media/grayridge.jpg)
+![灰脊地形悬在舱口前，七个路点沿南谷连接，右侧显示路线纵剖面](docs/media/grayridge.jpg)
 
-[Watch *Grayridge* — 67 seconds, 1440p60](film/Grayridge.mp4) · [Browse the terminal source](ridge-relay/) · [Xeksenk motion studies](#research) · [Read the source credits](docs/SOURCES.md)
+[观看《灰脊》全片，67 秒，1440p60](film/Grayridge.mp4) · [终端源码](ridge-relay/) · [艾克斯动态界面研究](#research) · [素材与参考署名](docs/SOURCES.md)
 
-## Run the terminal
+## 本地运行
 
 ```sh
 git clone https://github.com/Amamiyaren-1/DeathStranding-ui-study.git
@@ -16,129 +19,129 @@ cd DeathStranding-ui-study
 python ridge-relay/tools/serve_preview.py
 ```
 
-With the server running, [enter through the cargo bay](http://127.0.0.1:4173/ridge-relay/) or [open the map directly](http://127.0.0.1:4173/ridge-relay/?view=map). The terminal, both experiments, frame viewer and scan panel all run from the checked-in code and assets. For the film master and Blender scene, install Git LFS and run `git lfs pull` in the checkout.
+启动后可以[从货舱进入](http://127.0.0.1:4173/ridge-relay/)，也可以[直接打开地图](http://127.0.0.1:4173/ridge-relay/?view=map)。终端、两个实验项目、逐帧回看和扫描面板都使用仓库内的代码与素材。要取得宣传片母版和 Blender 场景，安装 Git LFS 后在仓库目录执行 `git lfs pull`。
 
-| To do this | In the terminal |
+| 想体验什么 | 怎样操作 |
 | --- | --- |
-| Call in timefall | Click the weather icon in the upper right and stay in the bay. The BT encounter starts after the rain settles. |
-| Open the map | Click through the open doorway. On the map, click a patch of ground to read its height and eastward slope. |
-| Mark a point or draw a route | Click **增加标记点** to place a marker. Click **绘制路线** to start a route, click successive points, then click the same control to finish. `M` and `R` are the keyboard shortcuts. |
-| Inspect the southern valley | Drag to pan. Use the wheel or `+` / `−` to zoom. `Home` restores the initial view. |
-| Move DHV Magellan | Hold `X` to open the berth chart. Select a destination, choose **启航**, then confirm departure. |
+| 切换时间雨 | 点击右上角的天气图标，留在舱口。雨势稳定后，BT 会靠近。 |
+| 打开地图、测坡 | 点击敞开的舱口。地图展开后，点一块地面，看它的海拔和向东坡度。 |
+| 落标、绘线 | 点击“增加标记点”落标。点击“绘制路线”开始，依次点击沿途地点，再点一次同一按钮结束。快捷键分别是 `M` 和 `R`。 |
+| 查看南谷 | 拖动平移，用滚轮或 `+` / `−` 缩放。`Home` 恢复初始视角。 |
+| 移动麦哲伦号 | 长按 `X` 打开泊位图。选择目的地，点击“启航”，再确认出发。 |
 
-## Inside the cargo bay
+## 从舱口看出去
 
-The steel doorway stays in the foreground while cloud and mist move behind the mountain ridges. When timefall arrives, raindrops disturb the platform reflections. Thirteen wet black handprints cross the platform, pause on the steel floor inside, then recede through the doorway. The palms darken the floor beneath them. Light from outside catches a few knuckles.
+钢制门框留在前景，远处的云和雾从山脊后面掠过。时间雨落下来后，平台积水里的倒影随落点散开。十三枚湿黑的 BT 手印从积水的平台逼近，在舱内钢板上停一下，再退回门外。掌心压暗了地面，朝向舱门的几处指节上能看见一点湿光。
 
-![Daylight on the bay floor with clouds settling between the distant ridges](docs/media/the-bay.jpg)
+![晴天的灰脊货舱，天光照到门外平台，远山之间留着云雾](docs/media/the-bay.jpg)
 
-| The switch to timefall | BT contact on the hatch plate |
+| 天气切入时间雨 | 舱内钢板上的 BT 手印 |
 | --- | --- |
-| ![The sky darkens and rain begins beyond the stationary doorway](docs/media/timefall.gif) | ![Detail of wet black handprints landing in succession across the floor](docs/media/bt-contact.gif) |
+| ![门框位置稳定，天空逐渐变暗，门外开始下雨](docs/media/timefall.gif) | ![局部实拍，深黑湿润的手印依次压在地面上](docs/media/bt-contact.gif) |
 
-Clicking the bay opens a different view of the same place. A cyan map appears in front of the doorway, the dial moves to the upper right, and the mountain relief takes its place below. The following loop shows the entry from the click through to the terminal.
+点击舱口后，青色投影先出现在门前，圆盘移向右上角，山地配送图随之展开。下面这段从点击开始，一直放到地图就位。
 
-![The click, cyan projection, moving dial and handoff to the delivery map](docs/media/map-projection.gif)
+![点击舱口，青色投影展开，右盘移位，接入山地配送地图](docs/media/map-projection.gif)
 
-## Survey the ground and draw a route
+## 先测坡，再定路线
 
-Click across the bare rock and the snow line. The leader moves to each point while the small blue section is resampled from the terrain. In the still below, the selected ground is **1,972 m** high and slopes **+9.9°** to the east. The section spans **1.2 km**.
+在岩面和雪线之间换几个位置。引线会跟到新的选点，蓝色小剖面也会重新取样。下方静态图选中的地面海拔为 **1,972 米**，向东坡度为 **+9.9°**，剖面横跨 **1.2 公里**。
 
-![Live terrain sampling and placement of a map marker](docs/media/slope-survey.gif)
+![实际点选不同坡面，读取海拔和坡度后落标](docs/media/slope-survey.gif)
 
-![Terrain section for the selected ground with measured height and eastward slope](docs/media/slope-section.jpg)
+![所选地面的东西剖面、海拔和向东坡度](docs/media/slope-section.jpg)
 
-The recorded route has seven points and runs **6.88 km**. Follow its turquoise line past the pass and down to C7 at **1,244 m**. Panning exposes the valley below the initial map extent. Each new point changes the profile on the right.
+影片里这条路线有七个点，全长 **6.88 公里**。顺着青色路线越过山口，再沿谷底走到海拔 **1,244 米**的 C7。把地图向上拖，初始画面之外的南谷才露出来。每添一个点，右侧纵剖面都会跟着延长。
 
-![Placing and connecting waypoints while moving through the southern valley](docs/media/southbound-route.gif)
+![沿南谷移动地图，放下路点并连成配送路线](docs/media/southbound-route.gif)
 
-The berth chart shares the terrain with the route editor. Holding `X` brings up the ship's manifest. Selecting another berth gives you a destination to confirm before returning to the map.
+麦哲伦号的泊位图与配送地图共用这片地形。长按 `X` 后，货舱清单展开。选定另一个泊位并确认启航，画面才回到地图。
 
-![Opening the berth chart, choosing a destination and confirming Magellan's departure](docs/media/magellan.gif)
+![打开泊位图，选择目的地并确认麦哲伦号启航](docs/media/magellan.gif)
 
-## Grayridge
+## 《灰脊》
 
-The short film follows one survey from the first view through the bay to the last look at C7. At **00:56.23**, the relief takes on a stippled blue surface. The terrain clears, the route stretches out into its measured elevation profile, and fine lines descend from that profile to the letters of **DEATH STRANDING**. The score is Low Roar's *Don't Be So Serious*.
+这支短片从第一次望向舱外开始，一直跟到玩家最后一次回看 C7。到 **00:56.23**，山体表面转为蓝色点纹，地形退下，配送路线摊开成它自己的高程剖线。几根细线从剖线落到 **DEATH STRANDING** 的字母上。配乐为 Low Roar 的 *Don't Be So Serious*。
 
-![The C7 route leaving the terrain, becoming a profile, and resolving into the title](docs/media/route-to-title.gif)
+![山体退去，C7 路线摊开成高程剖线，细线下落并写出英文片名](docs/media/route-to-title.gif)
 
-![Final English title with GRAYRIDGE in the lower left](docs/media/end-title.jpg)
+![英文片名落定，左下角只留 GRAYRIDGE](docs/media/end-title.jpg)
 
-The [HyperFrames composition](film/index.html) uses the approved master for the recorded shots and stereo mix. The [route profile](film/assets/signal/survey.js) and [animated title](film/production/signal/title.js) remain editable. To open the timeline with Node.js installed, run `npx --yes hyperframes@0.10.15 preview film` from the repository root.
+[HyperFrames 时间线](film/index.html)从母版读取实录镜头和立体声混音，[路线剖面](film/assets/signal/survey.js)与[片名字形和动效](film/production/signal/title.js)可单独编辑。安装 Node.js 后，在仓库根目录运行 `npx --yes hyperframes@0.10.15 preview film` 即可打开时间线。
 
 <a name="research"></a>
 
-## Xeksenk’s moving interfaces
+## 艾克斯（Xeksenk）的动态界面研究
 
-Xeksenk designed the screen graphics and motion for *记忆管理局* and *MEDA – ROLLBACK*. This project redrew one sequence from each work, frame by frame in Canvas. The readouts under the scan arc became records you can select and move between slots. The city map reveal became the entrance to a metro model you can follow down to the platform. The instrument in Grayridge’s upper-right corner also takes its timing from *MEDA*. Pause either reconstruction on a source frame to inspect its drawing layers. [Open the frame viewer](http://127.0.0.1:4173/studies/motion-reconstructions/?lang=en#bureau/948)
+《记忆管理局》和《MEDA – ROLLBACK》的界面与动效出自艾克斯。项目逐帧重绘了两段，后来把弧下的字列做成能点选、能换槽的记录，把城区显影用在一座能推近到站台的地铁模型上。灰脊正式地图右上角的读盘也沿用了《MEDA》的换景节拍。下方两段临摹都可以停在任意一帧，单独开关绘制图层。[打开逐帧回看](http://127.0.0.1:4173/studies/motion-reconstructions/#bureau/948)
 
-### The multi-target scan in *记忆管理局*
+### 《记忆管理局》里的多目标扫描
 
-Watch the red title strip. It sweeps across roughly **1,062 pixels**, contracts to **386** on the next frame, then disappears as diagonal marks take over on the left. Farther into the shot, a figure flickers into view on the right and withdraws for a frame. When it returns, a dark cavity is visible in its chest. A row of bright nodes supports readouts at different angles underneath, leaving the centre open. [Original at 00:32–00:40.5](https://www.bilibili.com/video/BV1cht66pEwM/?t=32) · [8.5-second reconstruction with sound](docs/media/research/bureau-scan.mp4)
+先看横过屏幕的红色标题带。它在相邻两帧从约 **1,062 像素收到 386 像素**，第三帧隐去，左边的斜划接上。稍后，右侧人体轮廓闪现一帧便退回，再出现时胸口已经有了凹进去的暗面。下方每颗亮珠带一列不同朝向的文字，画面中央始终留出一块黑。[原作 00:32–00:40.5](https://www.bilibili.com/video/BV1cht66pEwM/?t=32) · [看 8.5 秒有声临摹](docs/media/research/bureau-scan.mp4)
 
-![The full scan reconstruction, from the wide red title strip through the hanging readouts to the figure and its yellow chest light](docs/media/research/bureau-scan.gif)
+![多目标扫描的完整临摹，红色标题带掠过，亮珠挂出倾斜字列，人体和胸口黄芯依次出现](docs/media/research/bureau-scan.gif)
 
-The left image is the complete draw at **39.500 seconds**. The centre isolates the nodes and hanging type. The right isolates the figure, chest light and tag. Each readout has its own projected baseline. The shell, chest cavity and tag appear on different frames. Switch off “Body scan” in the viewer to see exactly where the yellow core appears. [Inspect the layers at frame 948](http://127.0.0.1:4173/studies/motion-reconstructions/?lang=en#bureau/948)
+下图左边是 **39.500 秒**的整幅重建，中间单独绘出弧下的珠和字列，右边只留下人体与黄芯。字沿各自的基线排，身体的外壳、胸腔和短签各有显隐时机。可以在同一帧关掉「人体扫描」，单看黄芯在什么位置亮起。[在第 948 帧拆图层](http://127.0.0.1:4173/studies/motion-reconstructions/#bureau/948)
 
-[![The assembled frame, the suspended text drawn separately, and the figure with its chest light and tag](docs/media/research/scan-layers.jpg)](docs/media/research/scan-layers.jpg)
-
-<details>
-<summary>See the three consecutive frames of the title strip</summary>
-<p><a href="docs/media/research/scan-onset.jpg"><img src="docs/media/research/scan-onset.jpg" alt="The same window at frames 782, 783 and 784, showing the width of the strip and the diagonal strokes that follow it"></a></p>
-</details>
-
-### The map reveal in *MEDA – ROLLBACK*
-
-The old dial moves right, making room for amber dot-matrix lettering. A notched blue field flashes twice in place. Land appears, falls back to a rim and a few branches, then the city fills with fine roads. On the right, the hands and two slanted readouts keep moving. Land, roads, instruments and labels are drawn separately. The **112 frames retain the individual presentation times** of the reference recording. [Original from 00:04.53](https://www.bilibili.com/video/BV17VCrYtE1M/?t=4) · [Reconstruction with sound](docs/media/research/meda-map.mp4) · [Road drawing code](studies/motion-reconstructions/scenes/meda-map.js)
-
-![The old dial yields to dot-matrix lettering, a notched blue field, sparse roads and finally a dense city network](docs/media/research/meda-map.gif)
-
-These are consecutive frames. Frame **192** adds **104 cyan nodes**, each drawn with a separate core and halo. The same streets are visible one frame earlier and one frame later. The nodes flash just once. Pause on the middle frame and switch off “Cyan nodes” to see the streets underneath. [Step either side of frame 192](http://127.0.0.1:4173/studies/motion-reconstructions/?lang=en#meda/192)
-
-[![The same city region at frames 191, 192 and 193 with the cyan nodes visible only in the middle frame](docs/media/research/map-pulse.jpg)](docs/media/research/map-pulse.jpg)
-
-### Turning the scan into an interactive warning dial
-
-The project added two interactions to the reconstructed screen. First, select a node below the arc. Selecting the cooling alert on the right makes the previous readout turn aside. The bright node carries its lettering and cyan tail into the left slot. The exchange takes **680 milliseconds**. Make another selection midway and both columns continue from their current positions. The three stills below follow one real selection. [Operate the scan panel](http://127.0.0.1:4173/studies/scan-panel/) · [Exchange logic](studies/scan-panel/exchange.js)
-
-[![The cooling node is selected, the two readouts pass each other, and the selected readout settles into the left slot](docs/media/research/scan-exchange.jpg)](docs/media/research/scan-exchange.jpg)
-
-Next, select **NAV** and drag the white node to the right along the arc. A strut reaches behind the main rail to a dial at the upper right. The cyan rim flashes. Two needles separate and expose a red wedge. The front lip hides the needle tips at the edge. Drag back to find the peak deviation of two divisions. In the timed edition, the messages arrive before the dial opens. The needles meet and the rim folds back while the underlying scan sound continues into the withdrawal. The rim and wedge entrance follow Xeksenk’s shot. The draggable samples, the two-needle reading and the closing sequence are extensions made here. [Original dial from 00:19](https://www.bilibili.com/video/BV1cht66pEwM/?t=19) · [Open the NAV control](http://127.0.0.1:4173/studies/scan-panel/#nav) · [Play the automatic warning](http://127.0.0.1:4173/studies/scan-panel/?cut=alert) · [Complete 10.5-second edition with sound](docs/media/research/nav-alert.mp4)
-
-![A side dial opens at the upper right, its needles part around a red wedge, then meet again as the dial closes](docs/media/research/nav-alert.gif)
+[![完整面板、单独绘制的悬垂字列，以及独立的人体外壳、黄芯和短签](docs/media/research/scan-layers.jpg)](docs/media/research/scan-layers.jpg)
 
 <details>
-<summary>Inspect the rim, the two needles and the strut connection</summary>
-<p><a href="docs/media/research/warning-dial.jpg"><img src="docs/media/research/warning-dial.jpg" alt="The live panel during a manual reading and a detail of the wedge between the needles behind the near lip"></a></p>
+<summary>展开看标题带横跨、收窄、隐去的三个连续源帧</summary>
+<p><a href="docs/media/research/scan-onset.jpg"><img src="docs/media/research/scan-onset.jpg" alt="第 782、783、784 帧的同一裁区，能对照红带长度和左侧斜划的先后"></a></p>
 </details>
 
-### Two experiments
+### 《MEDA – ROLLBACK》里的地图显影
 
-**Experiment 1** preserves the early photographic interaction. Open the coastal map, select another site and return to the photographic view. The photograph, place name and field notes all follow the same selection. Browser Back returns to the previous map view. [Try it locally](http://127.0.0.1:4173/studies/experiment-01/) · [Source](studies/experiment-01/)
+旧读盘向右退，让出的位置先亮起橙色点阵字。带缺口的蓝面在原位闪两次，地块刚显出就退成外缘和几段支路，接着细路才铺满城区。右边的盘针和两条斜排字带还在运动。临摹把地块、路网、读盘和字签拆开绘制，**112 帧沿用录屏各帧的实际显示时间**。[原作 00:04.53 起](https://www.bilibili.com/video/BV17VCrYtE1M/?t=4) · [看有声临摹](docs/media/research/meda-map.mp4) · [路网绘制代码](studies/motion-reconstructions/scenes/meda-map.js)
 
-![Opening the chart from North Head, choosing a second station and returning to its photograph](docs/media/coastal-navigation.gif)
+![旧读盘退到右侧，点阵字和缺口蓝面交替闪现，地图由亮地块退成骨架，再长出密集城区道路](docs/media/research/meda-map.gif)
+
+下面三张是连续帧。第 **192 帧**里有 **104 个青色光点**，每个点的亮芯与外围光晕分别绘制。前一帧和后一帧能看见同一段路，光点只闪这一下。停在中间一帧，关掉「青色光点」，就能单看下面的街道。[停在第 192 帧，用前后帧对照](http://127.0.0.1:4173/studies/motion-reconstructions/#meda/192)
+
+[![第 191、192、193 帧的同一片城区，104 个青点仅出现在中间一帧，之后细路重新露出](docs/media/research/map-pulse.jpg)](docs/media/research/map-pulse.jpg)
+
+### 把扫描面板做成可操作的侧向预警盘
+
+在扫描临摹上，项目增加了两种操作。第一种是点弧下的珠。点右侧的冷却告警，原先占槽的字列先转开，亮珠带着自己的正文和青色尾线转入左槽。交接历时 **680 毫秒**，中途改选会从字列当前的姿态接着走。下图是一次实际点选，留意中间一张的两列字怎样错身。[亲手点珠换列](http://127.0.0.1:4173/studies/scan-panel/) · [换槽代码](studies/scan-panel/exchange.js)
+
+[![点下、两列交错、落入左槽，三帧截自同一次操作](docs/media/research/scan-exchange.jpg)](docs/media/research/scan-exchange.jpg)
+
+第二种是选中 **NAV**，把白珠沿弧向右拖。斜杆从主轴后面接向右上，青色盘缘先闪，随后两根针从同一处张开，中间露出红楔。前缘会挡住贴边的针尖，往回拖可以找回偏差最大的两格。自动版让消息先到齐，再接入侧盘。结束时双针合拢、盘缘收回，扫描底声一直延续到主面板撤场。盘缘和红楔的入场取自原作，沿弧调阅、双针采样和整段收盘是本项目的扩展。[原作侧盘 00:19 起](https://www.bilibili.com/video/BV1cht66pEwM/?t=19) · [直接调阅 NAV](http://127.0.0.1:4173/studies/scan-panel/#nav) · [播放自动预警](http://127.0.0.1:4173/studies/scan-panel/?cut=alert) · [看 10.5 秒完整有声版](docs/media/research/nav-alert.mp4)
+
+![侧盘从右上显出，双针撑开红楔，保持后合针并收回](docs/media/research/nav-alert.gif)
 
 <details>
-<summary>View the photographic page as a still</summary>
-<p><a href="docs/media/coastal-plate.jpg"><img src="docs/media/coastal-plate.jpg" alt="A sea arch beside the field notes that describe it"></a></p>
+<summary>展开看盘缘的厚度、两根针和斜杆的接点</summary>
+<p><a href="docs/media/research/warning-dial.jpg"><img src="docs/media/research/warning-dial.jpg" alt="手动调阅时的完整面板和盘面局部，两根针夹住红楔，近侧盘唇压在针尖前"></a></p>
 </details>
 
-**Experiment 2** applies the entrance from *MEDA* to a metro district. The boot sequence opens with a small instrument. After the amber “04”, a blue field notched at the harbour edge snaps on, with a frame of interruption. The ground falls back to its coast and Line 4 draws out through the district. The district map, station plan and 3D scene share an anchor on the same island platform. In the second loop the camera pushes in along Line 4. The station marker reaches its place on the detailed plan before the tracks and vaulted roof rise around it. [Try it locally](http://127.0.0.1:4173/studies/experiment-02/) · [Camera and projection](studies/experiment-02/projection.js)
+### 两个实验项目
 
-![The metro map entrance, from the amber 04 through the notched blue field to the coast and rail line](docs/media/research/station-entry.gif)
+**实验项目一**保留了研究最早的一次摄影交互。打开海岸图，另选一个观测点再回到摄影页，照片、站名和手记跟着同一次选择更换。浏览器后退可以回到刚才的地图位置。[本地操作](http://127.0.0.1:4173/studies/experiment-01/) · [源码](studies/experiment-01/)
 
-![The district plan moves into the station as the camera lowers and the tracks, train, concourse and vault rise](docs/media/station-reconstruction.gif)
+![从北岬的照片打开海岸图，选择另一处观测点，再回看该站的摄影](docs/media/coastal-navigation.gif)
 
-Move in on the cab and turn the view. A cool reflection slides across the windscreen facets while warm light stays inside the carriage windows. The depth buffer resolves the steel ribs and stairs. Transparent glass panes are sorted again as the viewing angle changes. Open the vault and the same two rails still lead back to the train. [Station renderer](studies/experiment-02/renderer.js) · [Full-station cutaway](docs/media/station-cutaway.jpg)
+<details>
+<summary>展开看摄影页静帧</summary>
+<p><a href="docs/media/coastal-plate.jpg"><img src="docs/media/coastal-plate.jpg" alt="海蚀拱摄影和与它对应的观测手记"></a></p>
+</details>
 
-[![Two live views of the same train showing the warm windows, windscreen reflection, platform edge and stairs](docs/media/research/station-material.jpg)](docs/media/research/station-material.jpg)
+**实验项目二**把《MEDA》的入场节拍用在地铁城区图上。开机先留一只小仪表，黄色「04」之后，带码头缺口的蓝面突然弹出，中间空一帧。地块短暂退成岸线，四号线由内向外穿出。城区图、站区平面和立体车站共用同一处岛式站台作为定位点。第二段动图里，镜头沿四号线推近，地图上的站点移到详图位置，轨道与拱顶才从那里升起。[本地操作](http://127.0.0.1:4173/studies/experiment-02/) · [镜头与投影](studies/experiment-02/projection.js)
 
-### The instrument in the released Grayridge map
+![地铁实验的地图入场，黄色 04、缺口蓝面、岸线和线路按原生节拍依次显出](docs/media/research/station-entry.gif)
 
-The move to the upper-right corner borrows a detail from the return to the wide dial in *MEDA*. The move takes about 0.7 seconds. The main dial travels first. The smaller disc trails behind, briefly lengthening the strut. Most of the scaling takes place during the **120 milliseconds** when the long hand changes direction. The `SYNC / 01` readout settles first. `RELAY / 02` follows its own branch **80 milliseconds** later as the map becomes interactive. The loop comes from the upper-right corner of the working terminal. [Original change of scale near 00:36](https://www.bilibili.com/video/BV17VCrYtE1M/?t=36) · [60 fps detail with sound](docs/media/research/dial-docking.mp4) · [Instrument drawing and timing](ridge-relay/meda-opening.js)
+![从城区俯视图进入站区，镜头压低，轨道、列车、站厅和拱顶逐层显出](docs/media/station-reconstruction.gif)
 
-![The dial moves into the upper right, contracts as the hand turns and brings the two glass readouts to rest in sequence](docs/media/research/dial-docking.gif)
+点近车头并转动视角，挡风玻璃的冷色反射会沿折面移动，暖光留在车窗内。钢肋和楼梯由深度缓冲决定谁挡住谁，透明玻璃片则随视角重新排序。剖开拱顶，仍能沿同一对钢轨看回列车。[车站渲染代码](studies/experiment-02/renderer.js) · [全站剖视静帧](docs/media/station-cutaway.jpg)
 
-## Source material
+[![同一列车的两个实机视角，车窗暖光、风挡反射、站台边缘和楼梯的遮挡随视角可辨](docs/media/research/station-material.jpg)](docs/media/research/station-material.jpg)
 
-Grayridge's fictional terrain uses USGS elevation data and NAIP aerial imagery. The cargo bay is a layered Blender scene. The project also studies material from *Death Stranding*, *Death Stranding 2: On the Beach* and Xeksenk's screen graphics. The credits identify the assets used in the terminal and film, including the original game's BT sound and hand texture. [Asset and reference credits](docs/SOURCES.md) · [Blender scene](ridge-relay/scene/grayridge-bay.blend) · [Terrain builder](ridge-relay/tools/build_relief.py)
+### 灰脊正式地图里的右上读盘
+
+读盘归位的一瞬间保留了《MEDA》近景切回全景的做法。归位共约 0.7 秒。大盘先往右上走，小圆稍晚跟上，斜连杆短暂拉长。最明显的收小压在长针换向的 **120 毫秒**里。盘到位后，`SYNC / 01` 先收住，`RELAY / 02` 晚 **80 毫秒**沿下一条支线停下，地形操作随即接手。下图截自正式页的右上角。[原作换景约 00:36](https://www.bilibili.com/video/BV17VCrYtE1M/?t=36) · [看 60 fps 有声局部](docs/media/research/dial-docking.mp4) · [仪表绘制与时序](ridge-relay/meda-opening.js)
+
+![正式页的右盘在长针换向时收小，两块仍在走字的玻璃读数牌先后停在山体右上方](docs/media/research/dial-docking.gif)
+
+## 素材来源
+
+灰脊的虚构地形使用 USGS 高程数据和 NAIP 航片，货舱来自分层渲染的 Blender 场景。项目研究了《死亡搁浅》《死亡搁浅 2：冥滩之上》和艾克斯的屏幕设计。署名页列出了终端和影片实际使用的素材，包括原作的 BT 声音与手印纹理。[素材与参考署名](docs/SOURCES.md) · [Blender 场景](ridge-relay/scene/grayridge-bay.blend) · [地形生成脚本](ridge-relay/tools/build_relief.py)
